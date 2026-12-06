@@ -5,6 +5,7 @@ services:
     name: codesync
     runtime: node
     plan: free
+    region: singapore
     buildCommand: npm ci --prefix server --omit=dev && npm ci --prefix client --include=dev && npm run build --prefix client
     startCommand: npm start --prefix server
     healthCheckPath: /api/health
