@@ -4,7 +4,7 @@ A Google-Docs-style code editor for pair programming and mock interviews. Severa
 
 **Stack:** MongoDB · Express 5 · React 19 · Node.js · Socket.io · Yjs (CRDT) · Redis · CodeMirror 6 · Tailwind CSS · Vitest · Docker · GitHub Actions
 
-**Live demo:** _add your Render URL here_
+**Live demo:** https://codesync-2mj1.onrender.com (free tier: the first request after ~15 idle minutes takes about 50 s while the server wakes up)
 
 ## Features
 
