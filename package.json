@@ -1,0 +1,16 @@
+{
+  "name": "codesync",
+  "private": true,
+  "description": "Real-time collaborative code editor — MERN, Socket.io, Yjs CRDTs, Redis",
+  "scripts": {
+    "install:all": "npm ci --prefix server && npm ci --prefix client",
+    "dev:server": "npm run dev --prefix server",
+    "dev:client": "npm run dev --prefix client",
+    "build": "npm run build --prefix client",
+    "start": "npm start --prefix server",
+    "test": "npm test --prefix server",
+    "loadtest": "node server/scripts/loadtest.js"
+  },
+  "engines": { "node": ">=20" },
+  "license": "MIT"
+}

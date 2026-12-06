@@ -1,0 +1,25 @@
+# Render Blueprint — one web service that serves the API, WebSockets and the built React app.
+# MONGO_URL (MongoDB Atlas) and REDIS_URL (Render Key Value / Upstash) are entered in the dashboard.
+services:
+  - type: web
+    name: codesync
+    runtime: node
+    plan: free
+    buildCommand: npm ci --prefix server --omit=dev && npm ci --prefix client --include=dev && npm run build --prefix client
+    startCommand: npm start --prefix server
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: "22"
+      - key: MONGO_URL
+        sync: false
+      - key: REDIS_URL
+        sync: false
+      - key: JWT_ACCESS_SECRET
+        generateValue: true
+      - key: JWT_REFRESH_SECRET
+        generateValue: true
+      - key: JUDGE0_URL
+        value: https://ce.judge0.com

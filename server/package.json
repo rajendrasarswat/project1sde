@@ -1,0 +1,38 @@
+{
+  "name": "codesync-server",
+  "version": "1.0.0",
+  "scripts": {
+    "test": "vitest run",
+    "start": "node src/index.js",
+    "dev": "node --watch src/index.js"
+  },
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "@socket.io/redis-adapter": "^8.3.0",
+    "bcryptjs": "^3.0.3",
+    "cookie-parser": "^1.4.7",
+    "cors": "^2.8.6",
+    "dotenv": "^16.6.1",
+    "express": "^5.3.0",
+    "helmet": "^8.3.0",
+    "ioredis": "^5.11.1",
+    "jsonwebtoken": "^9.0.3",
+    "lib0": "^0.2.120",
+    "mongoose": "^8.24.12",
+    "nanoid": "^5.1.16",
+    "socket.io": "^4.8.4",
+    "y-protocols": "^1.0.7",
+    "yjs": "^13.6.33",
+    "zod": "^3.25.76"
+  },
+  "devDependencies": {
+    "socket.io-client": "^4.8.4",
+    "supertest": "^7.3.2",
+    "vitest": "^3.2.7"
+  },
+  "description": "CodeSync API and realtime server",
+  "engines": {
+    "node": ">=20"
+  }
+}

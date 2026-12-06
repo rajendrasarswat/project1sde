@@ -1,0 +1,27 @@
+# Runs the full stack locally with two app instances behind Redis,
+# to show that collaboration works across servers.
+services:
+  mongo:
+    image: mongo:7
+    ports: ["27017:27017"]
+    volumes: [mongo-data:/data/db]
+  redis:
+    image: redis:7-alpine
+    ports: ["6379:6379"]
+  app1:
+    build: .
+    environment: &app-env
+      PORT: 4000
+      MONGO_URL: mongodb://mongo:27017/codesync
+      REDIS_URL: redis://redis:6379
+      JWT_ACCESS_SECRET: local-dev-access
+      JWT_REFRESH_SECRET: local-dev-refresh
+    ports: ["4000:4000"]
+    depends_on: [mongo, redis]
+  app2:
+    build: .
+    environment: *app-env
+    ports: ["4001:4000"]
+    depends_on: [mongo, redis]
+volumes:
+  mongo-data:
