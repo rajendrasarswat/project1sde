@@ -14,7 +14,7 @@ import { createRateLimiter } from './services/rateLimiter.js';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 async function main() {
-  await mongoose.connect(config.mongoUrl);
+  await mongoose.connect(config.mongoUrl, { dbName: config.mongoDbName });
   console.log('MongoDB connected');
 
   let redis = null;

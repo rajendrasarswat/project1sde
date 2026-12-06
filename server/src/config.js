@@ -15,6 +15,8 @@ export const config = {
   isProd: process.env.NODE_ENV === 'production',
   port: Number(process.env.PORT) || 4000,
   mongoUrl: required('MONGO_URL', isTest ? 'mongodb://127.0.0.1:27017/codesync_test' : 'mongodb://127.0.0.1:27017/codesync'),
+  // Database name, so one Atlas cluster (one connection string) can serve several apps.
+  mongoDbName: process.env.MONGO_DB_NAME || undefined,
   redisUrl: process.env.REDIS_URL || '',
   clientOrigin: process.env.CLIENT_ORIGIN || 'http://localhost:5173',
   jwt: {

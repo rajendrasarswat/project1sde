@@ -16,6 +16,8 @@ services:
         value: "22"
       - key: MONGO_URL
         sync: false
+      - key: MONGO_DB_NAME
+        value: codesync
       - key: REDIS_URL
         sync: false
       - key: JWT_ACCESS_SECRET
